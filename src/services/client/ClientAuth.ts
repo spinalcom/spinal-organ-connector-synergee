@@ -1,4 +1,4 @@
-import axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
+import axios, { AxiosHeaders, AxiosInstance, AxiosRequestConfig } from 'axios';
 import { IEq } from '../../interfaces/api/IEq';
 import { IEqCategory } from '../../interfaces/api/IEqCategory';
 import { IEqType } from '../../interfaces/api/IEqType';
@@ -46,7 +46,7 @@ export class ClientApi {
           await this.generateToken();
         }
         if (this.token) {
-          config.headers = config.headers ?? {};
+          config.headers = config.headers ?? new AxiosHeaders(); // always set by axios 1
           config.headers.Authorization = `Bearer ${this.token}`;
         }
         return config;
